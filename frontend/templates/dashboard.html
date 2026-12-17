@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+{% set staff = user.role != 'sales_employee' %}
+<div class="row g-3 mb-3" id="statCards">
+  <div class="col-6 col-xl-3"><div class="card stat-card"><div class="icon bg-soft-primary"><i class="bi bi-box-seam"></i></div><div><div class="label">Products</div><div class="value" id="stProducts">-</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="card stat-card"><div class="icon bg-soft-success"><i class="bi bi-currency-dollar"></i></div><div><div class="label">Revenue (30 days)</div><div class="value" id="stRevenue30">-</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="card stat-card"><div class="icon bg-soft-info"><i class="bi bi-receipt"></i></div><div><div class="label">Total sales</div><div class="value" id="stSales">-</div></div></div></div>
+  {% if staff %}
+  <div class="col-6 col-xl-3"><div class="card stat-card"><div class="icon bg-soft-secondary"><i class="bi bi-safe"></i></div><div><div class="label">Inventory value</div><div class="value" id="stValue">-</div></div></div></div>
+  {% else %}
+  <div class="col-6 col-xl-3"><div class="card stat-card"><div class="icon bg-soft-secondary"><i class="bi bi-cash-stack"></i></div><div><div class="label">Total revenue</div><div class="value" id="stRevenue">-</div></div></div></div>
+  {% endif %}
+  {% if staff %}<div class="col-12 col-xl-4"><a class="text-decoration-none" href="/profit"><div class="card stat-card"><div class="icon bg-soft-success"><i class="bi bi-cash-coin"></i></div><div><div class="label text-muted">Profit (30 days)</div><div class="value text-body" id="stProfit">-</div></div></div></a></div>{% endif %}
+  <div class="col-6 col-xl-{{ 4 if staff else 6 }}"><a class="text-decoration-none" href="/products?status=low_stock"><div class="card stat-card"><div class="icon bg-soft-warning"><i class="bi bi-exclamation-triangle"></i></div><div><div class="label text-muted">Low-stock items</div><div class="value text-body" id="stLow">-</div></div></div></a></div>
+  <div class="col-6 col-xl-{{ 4 if staff else 6 }}"><a class="text-decoration-none" href="/products?status=out_of_stock"><div class="card stat-card"><div class="icon bg-soft-danger"><i class="bi bi-x-octagon"></i></div><div><div class="label text-muted">Out of stock</div><div class="value text-body" id="stOut">-</div></div></div></a></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-{{ 6 if staff else 12 }}"><div class="card h-100"><div class="card-header">Revenue - last 30 days</div><div class="card-body"><div class="chart-box"><canvas id="chRevenue"></canvas></div></div></div></div>
+  {% if staff %}
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header d-flex justify-content-between"><span><i class="bi bi-graph-up-arrow text-primary me-1"></i>Demand: actual vs AI forecast (units/day)</span></div>
+    <div class="card-body"><div class="chart-box"><canvas id="chForecast"></canvas></div>
+    <div class="empty-state d-none" id="fcEmpty"><i class="bi bi-cpu"></i>No forecast yet. <a href="/forecasting">Train the model &amp; generate forecasts</a>.</div></div></div></div>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Top products (units, 30 days)</div><div class="card-body"><div class="chart-box" style="height:260px"><canvas id="chTop"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Revenue by category (30 days)</div><div class="card-body"><div class="chart-box" style="height:260px"><canvas id="chCategory"></canvas></div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-{{ 6 if staff else 12 }}"><div class="card h-100"><div class="card-header">Recent sales</div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>#</th><th>Date</th><th>Employee</th><th class="text-end">Total</th></tr></thead><tbody id="recentSales"></tbody></table></div></div></div>
+  {% if staff %}
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Recent inventory transactions</div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Product</th><th>Type</th><th class="text-end">Qty</th><th>Date</th></tr></thead><tbody id="recentTx"></tbody></table></div></div></div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/dashboard.js"></script>{% endblock %}

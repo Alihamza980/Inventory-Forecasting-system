@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-header d-flex justify-content-between align-items-center">
+  <span>Product categories</span><button class="btn btn-primary btn-sm" id="addBtn"><i class="bi bi-plus-lg me-1"></i>Add category</button></div>
+  <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Name</th><th>Description</th><th class="text-end">Products</th><th class="text-end">Actions</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+
+<div class="modal fade" id="catModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="catForm" novalidate>
+    <div class="modal-header"><h5 class="modal-title" id="modalTitle">Add category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="mb-3"><label class="form-label">Name *</label><input class="form-control" id="cName" required minlength="2" maxlength="100"></div>
+      <div><label class="form-label">Description</label><textarea class="form-control" id="cDesc" rows="2" maxlength="255"></textarea></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save</button></div>
+  </form></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/categories.js"></script>{% endblock %}

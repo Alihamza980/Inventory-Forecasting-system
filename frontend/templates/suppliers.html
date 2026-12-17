@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-header d-flex justify-content-between align-items-center">
+  <span>Suppliers</span><button class="btn btn-primary btn-sm" id="addBtn"><i class="bi bi-plus-lg me-1"></i>Add supplier</button></div>
+  <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Supplier</th><th>Email</th><th>Phone</th><th>Address</th><th class="text-end">Lead time</th><th class="text-end">Actions</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+
+<div class="modal fade" id="supModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="supForm" novalidate>
+    <div class="modal-header"><h5 class="modal-title" id="modalTitle">Add supplier</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div class="row g-3">
+      <div class="col-12"><label class="form-label">Supplier name *</label><input class="form-control" id="sName" required minlength="2" maxlength="150"></div>
+      <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" id="sEmail" maxlength="150"></div>
+      <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" id="sPhone" maxlength="30" pattern="[0-9+\(\)\- ]*"></div>
+      <div class="col-12"><label class="form-label">Address</label><input class="form-control" id="sAddress" maxlength="255"></div>
+      <div class="col-md-6"><label class="form-label">Lead time (days) *</label><input type="number" min="0" max="365" class="form-control" id="sLead" value="7" required>
+        <div class="form-text">Used to compute reorder points.</div></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save</button></div>
+  </form></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/suppliers.js"></script>{% endblock %}

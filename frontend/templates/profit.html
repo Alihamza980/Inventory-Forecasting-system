@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="text-muted">Profit uses the cost price at the time of each sale. Refunds are deducted.</div>
+  <div class="btn-group" id="period">
+    <button class="btn btn-outline-primary" data-d="7">7 days</button>
+    <button class="btn btn-outline-primary active" data-d="30">30 days</button>
+    <button class="btn btn-outline-primary" data-d="90">90 days</button>
+    <button class="btn btn-outline-primary" data-d="365">1 year</button>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl"><div class="card stat-card"><div class="icon bg-soft-primary"><i class="bi bi-currency-dollar"></i></div><div><div class="label">Net revenue</div><div class="value" id="kRev">-</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card stat-card"><div class="icon bg-soft-secondary"><i class="bi bi-box"></i></div><div><div class="label">Cost of goods</div><div class="value" id="kCost">-</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card stat-card"><div class="icon bg-soft-success"><i class="bi bi-graph-up"></i></div><div><div class="label">Gross profit</div><div class="value" id="kProfit">-</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card stat-card"><div class="icon bg-soft-info"><i class="bi bi-percent"></i></div><div><div class="label">Margin</div><div class="value" id="kMargin">-</div></div></div></div>
+  <div class="col-12 col-xl"><div class="card stat-card"><div class="icon bg-soft-danger"><i class="bi bi-arrow-return-left"></i></div><div><div class="label">Refunds</div><div class="value" id="kRefund">-</div></div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Revenue vs profit (per day)</div><div class="card-body"><div class="chart-box"><canvas id="chTrend"></canvas></div></div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Profit by category</div><div class="card-body"><div class="chart-box"><canvas id="chCat"></canvas></div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Most profitable products</div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Product</th><th class="text-end">Units</th><th class="text-end">Revenue</th><th class="text-end">Profit</th><th class="text-end">Margin</th></tr></thead><tbody id="topBody"></tbody></table></div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header"><i class="bi bi-exclamation-triangle text-warning me-1"></i>Lowest margins - review the price</div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Product</th><th class="text-end">Profit</th><th class="text-end">Margin</th></tr></thead><tbody id="lowBody"></tbody></table></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/profit.js"></script>{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<ul class="nav nav-tabs mb-3" id="invTabs" role="tablist">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabStock">Stock levels</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAlerts">Alerts <span class="badge text-bg-danger ms-1 d-none" id="alertCount"></span></button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSlow">Slow-moving</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabTx">Transactions</button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tabStock"><div class="card"><div class="card-body">
+    <div class="row g-2 mb-3">
+      <div class="col-md-5"><input type="search" id="sSearch" class="form-control" placeholder="Search product or SKU..."></div>
+      <div class="col-md-3"><select id="sStatus" class="form-select"><option value="">All stock levels</option><option value="in_stock">In stock</option><option value="low_stock">Low stock</option><option value="out_of_stock">Out of stock</option></select></div>
+    </div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="text-end">Stock</th><th class="text-end">Minimum</th><th>Status</th><th class="text-end">Action</th></tr></thead><tbody id="stockBody"></tbody></table></div>
+    <div class="mt-3" id="stockPager"></div></div></div></div>
+
+  <div class="tab-pane fade" id="tabAlerts"><div class="row g-3">
+    <div class="col-lg-6"><div class="card h-100"><div class="card-header text-danger"><i class="bi bi-x-octagon me-1"></i>Out of stock</div><ul class="list-group list-group-flush" id="outList"></ul></div></div>
+    <div class="col-lg-6"><div class="card h-100"><div class="card-header text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>Low stock</div><ul class="list-group list-group-flush" id="lowList"></ul></div></div>
+  </div></div>
+
+  <div class="tab-pane fade" id="tabSlow"><div class="card"><div class="card-body">
+    <p class="text-muted small mb-3">Products with stock on hand that sold nothing in the last 30 days, or whose stock would last more than 90 days at the current sales rate. Consider promotions or stopping reorders.</p>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="text-end">Stock</th><th class="text-end">Sold (30d)</th><th class="text-end">Days of cover</th><th class="text-end">Stock value</th></tr></thead><tbody id="slowBody"></tbody></table></div></div></div></div>
+
+  <div class="tab-pane fade" id="tabTx"><div class="card"><div class="card-body">
+    <div class="row g-2 mb-3"><div class="col-md-3"><select id="txType" class="form-select"><option value="">All types</option><option value="sale">Sale</option><option value="purchase">Purchase</option><option value="adjustment">Adjustment</option><option value="return">Return</option></select></div></div>
+    <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Date</th><th>Product</th><th>Type</th><th class="text-end">Qty</th><th>Reference</th><th>Notes</th></tr></thead><tbody id="txBody"></tbody></table></div>
+    <div class="mt-3" id="txPager"></div></div></div></div>
+</div>
+
+<div class="modal fade" id="adjModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="adjForm" novalidate>
+    <div class="modal-header"><h5 class="modal-title">Adjust stock</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <p class="mb-3"><strong id="adjName"></strong><br><small class="text-muted">Current stock: <span id="adjCurrent"></span></small></p>
+      <div class="mb-3"><label class="form-label">Quantity change * <small class="text-muted">(use a negative number to remove stock)</small></label><input type="number" class="form-control" id="adjQty" required step="1"></div>
+      <div><label class="form-label">Reason *</label><input class="form-control" id="adjReason" required minlength="3" maxlength="200" placeholder="e.g. Damaged goods, stock count correction"></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Apply</button></div>
+  </form></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/inventory.js"></script>{% endblock %}

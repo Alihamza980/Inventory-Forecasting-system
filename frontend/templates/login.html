@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | {{ app_name }}</title>
+  <script src="/static/js/theme.js"></script>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <section class="login-hero">
+    <div class="mb-4"><span class="avatar" style="width:54px;height:54px;font-size:1.5rem"><i class="bi bi-box-seam"></i></span></div>
+    <h1>Smart Inventory &amp;<br>Demand Forecasting</h1>
+    <p class="mb-4 opacity-75">Stop guessing. Let machine learning predict demand and tell you what to reorder.</p>
+    <ul class="p-0">
+      <li><i class="bi bi-graph-up-arrow"></i>AI-based 7 / 30 / 90-day demand forecasts</li>
+      <li><i class="bi bi-bell"></i>Low-stock alerts &amp; smart reorder recommendations</li>
+      <li><i class="bi bi-bar-chart-line"></i>Live sales analytics and reports</li>
+      <li><i class="bi bi-shield-lock"></i>Role-based secure access</li>
+    </ul>
+  </section>
+  <section class="login-form-side">
+    <div class="login-card">
+      <h2 class="fw-bold mb-1">Welcome back</h2>
+      <p class="text-muted mb-4">Sign in to your account</p>
+      <div class="alert alert-danger d-none" id="loginError" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="mb-3"><label class="form-label" for="email">Email</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="email" required autocomplete="username" autofocus></div></div>
+        <div class="mb-4"><label class="form-label" for="password">Password</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="password" required autocomplete="current-password">
+          <button class="btn btn-outline-secondary" type="button" id="togglePwd" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
+        <button class="btn btn-primary w-100 py-2" type="submit" id="loginBtn">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>
+<script src="/static/js/login.js"></script>
+</body>
+</html>

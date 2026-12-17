@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body">
+  <div class="row g-2 mb-3 align-items-end">
+    <div class="col-6 col-md-2"><label class="form-label small mb-0">Entity</label><select id="fEntity" class="form-select"><option value="">All</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label small mb-0">Action</label><select id="fAction" class="form-select"><option value="">All</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label small mb-0">From</label><input type="date" id="fFrom" class="form-control"></div>
+    <div class="col-6 col-md-2"><label class="form-label small mb-0">To</label><input type="date" id="fTo" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label small mb-0">Search user / details</label><input type="search" id="fQ" class="form-control" placeholder="e.g. Ayesha, price..."></div>
+    <div class="col-md-1"><button class="btn btn-outline-secondary w-100" id="fReset" title="Reset"><i class="bi bi-x-lg"></i></button></div>
+  </div>
+  <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+    <thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Details</th><th>IP</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="mt-3" id="pager"></div>
+</div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/audit.js"></script>{% endblock %}

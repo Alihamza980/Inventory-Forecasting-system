@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mb-3"><div class="card-body">
+  <div class="row g-3 align-items-center">
+    <div class="col-lg-5">
+      <div class="d-flex align-items-center gap-3"><div class="stat-card p-0"><div class="icon bg-soft-primary"><i class="bi bi-cpu"></i></div></div>
+        <div><div class="fw-bold fs-5" id="mName">No model trained</div><div class="text-muted small" id="mMeta">Train the model on your sales history to begin.</div></div></div>
+    </div>
+    <div class="col-lg-3"><div class="d-flex gap-4" id="mMetrics"></div></div>
+    <div class="col-lg-4 text-lg-end">
+      <button class="btn btn-primary me-1" id="trainBtn"><span class="step-badge me-1">1</span>Train model</button>
+      <button class="btn btn-outline-primary" id="genBtn"><span class="step-badge me-1">2</span>Generate forecasts</button>
+    </div>
+  </div>
+</div></div>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabForecast"><i class="bi bi-graph-up-arrow me-1"></i>Demand forecast</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRec"><i class="bi bi-cart-plus me-1"></i>Reorder recommendations</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabModel"><i class="bi bi-clipboard-data me-1"></i>Model performance</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSeg"><i class="bi bi-diagram-3 me-1"></i>Product segments</button></li>
+</ul>
+
+<div class="tab-content">
+  <!-- Forecast -->
+  <div class="tab-pane fade show active" id="tabForecast">
+    <div class="alert alert-warning d-none" id="noForecast"><i class="bi bi-info-circle me-1"></i><span id="noForecastText"></span></div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-8"><div class="card h-100"><div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <span>Forecast for product</span>
+        <div class="d-flex gap-2"><select id="fcProduct" class="form-select form-select-sm" style="min-width:220px"></select>
+          <div class="btn-group btn-group-sm" id="horizonBtns"><button class="btn btn-outline-primary" data-h="7">7d</button><button class="btn btn-outline-primary active" data-h="30">30d</button><button class="btn btn-outline-primary" data-h="90">90d</button></div></div></div>
+        <div class="card-body"><div class="chart-box"><canvas id="chProduct"></canvas></div></div></div></div>
+      <div class="col-lg-4"><div class="row g-3">
+        <div class="col-6 col-lg-12"><div class="card stat-card"><div class="icon bg-soft-primary"><i class="bi bi-bar-chart"></i></div><div><div class="label">Predicted demand</div><div class="value" id="kTotal">-</div></div></div></div>
+        <div class="col-6 col-lg-12"><div class="card stat-card"><div class="icon bg-soft-info"><i class="bi bi-speedometer"></i></div><div><div class="label">Avg per day</div><div class="value" id="kAvg">-</div></div></div></div>
+        <div class="col-6 col-lg-12"><div class="card stat-card"><div class="icon bg-soft-success"><i class="bi bi-box-seam"></i></div><div><div class="label">Current stock</div><div class="value" id="kStock">-</div></div></div></div>
+        <div class="col-6 col-lg-12"><div class="card stat-card"><div class="icon bg-soft-warning"><i class="bi bi-hourglass-split"></i></div><div><div class="label">Stock lasts about</div><div class="value" id="kCover">-</div></div></div></div>
+      </div></div>
+    </div>
+    <div class="card"><div class="card-header d-flex justify-content-between"><span>Forecast summary - all products</span>
+      <input type="search" id="sumSearch" class="form-control form-control-sm" style="max-width:220px" placeholder="Filter..."></div>
+      <div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="text-end">Stock</th><th class="text-end">Next 7 days</th><th class="text-end">Next 30 days</th><th class="text-end">Next 90 days</th></tr></thead><tbody id="sumBody"></tbody></table></div></div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="tab-pane fade" id="tabRec">
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-lg-3"><div class="card stat-card"><div class="icon bg-soft-danger"><i class="bi bi-exclamation-octagon"></i></div><div><div class="label">Urgent / out</div><div class="value" id="rUrgent">-</div></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat-card"><div class="icon bg-soft-warning"><i class="bi bi-cart-plus"></i></div><div><div class="label">To reorder</div><div class="value" id="rReorder">-</div></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat-card"><div class="icon bg-soft-info"><i class="bi bi-archive"></i></div><div><div class="label">Overstocked</div><div class="value" id="rOver">-</div></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat-card"><div class="icon bg-soft-primary"><i class="bi bi-cash-coin"></i></div><div><div class="label">Est. purchase cost</div><div class="value" id="rCost">-</div></div></div></div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div class="row g-2 mb-3 align-items-end">
+        <div class="col-6 col-md-3"><label class="form-label small mb-0">Planning period</label><select id="planDays" class="form-select"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></div>
+        <div class="col-6 col-md-3"><label class="form-label small mb-0">Show</label><select id="recFilter" class="form-select"><option value="action">Needs action</option><option value="all">All products</option><option value="overstock">Overstocked</option></select></div>
+      </div>
+      <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Product</th><th>Supplier</th><th class="text-end">Stock</th><th class="text-end">On order</th><th class="text-end">Lead time</th><th class="text-end">Reorder point</th><th class="text-end">Safety stock</th><th>Status</th><th class="text-end">Suggested order</th><th class="text-end">Est. cost</th><th></th></tr></thead><tbody id="recBody"></tbody></table></div>
+      <p class="text-muted small mt-3 mb-0"><strong>How it works:</strong> Reorder point = forecast demand during supplier lead time + safety stock (95% service level). Suggested order = forecast demand over the planning period + safety stock &minus; stock on hand &minus; stock already on order.</p>
+    </div></div>
+  </div>
+
+  <!-- Model -->
+  <div class="tab-pane fade" id="tabModel">
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card h-100"><div class="card-header">Model comparison (30-day recursive backtest on held-out recent data)</div>
+        <div class="table-responsive"><table class="table mb-0"><thead><tr><th>Model</th><th class="text-end">MAE</th><th class="text-end">RMSE</th><th class="text-end">MAPE %</th><th></th></tr></thead><tbody id="runsBody"></tbody></table></div>
+        <div class="card-body"><div class="chart-box" style="height:220px"><canvas id="chRuns"></canvas></div>
+        <p class="text-muted small mt-2 mb-0">MAE = average error in units/day. RMSE penalises large errors. MAPE is computed only on days with sales. The model with the lowest RMSE is selected and re-trained on all data.</p></div></div></div>
+      <div class="col-lg-5"><div class="card h-100"><div class="card-header">What drives demand? (feature importance)</div><div class="card-body"><div class="chart-box" style="height:340px"><canvas id="chImp"></canvas></div></div></div></div>
+    </div>
+  </div>
+
+  <!-- Segments -->
+  <div class="tab-pane fade" id="tabSeg">
+    <div class="row g-3">
+      <div class="col-lg-4"><div class="card h-100"><div class="card-header">K-Means demand segments</div><div class="card-body"><div class="chart-box" style="height:260px"><canvas id="chSeg"></canvas></div></div></div></div>
+      <div class="col-lg-8"><div class="card h-100"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Product</th><th>Segment</th><th class="text-end">Avg units/day</th><th class="text-end">Std dev</th></tr></thead><tbody id="segBody"></tbody></table></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/forecasting.js"></script>{% endblock %}

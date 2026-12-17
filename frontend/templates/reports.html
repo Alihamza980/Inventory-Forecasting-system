@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mb-3"><div class="card-body">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3"><label class="form-label">Report</label><select id="rKind" class="form-select">
+      <option value="sales">Sales report</option><option value="inventory">Inventory report</option><option value="profit">Profit &amp; margin report</option>
+      <option value="returns">Returns &amp; refunds report</option><option value="forecast">Demand forecast &amp; reorder report</option></select></div>
+    <div class="col-6 col-md-2" id="dateFromWrap"><label class="form-label">From</label><input type="date" class="form-control" id="rFrom"></div>
+    <div class="col-6 col-md-2" id="dateToWrap"><label class="form-label">To</label><input type="date" class="form-control" id="rTo"></div>
+    <div class="col-md-5 d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" id="rPreview"><i class="bi bi-eye me-1"></i>Preview</button>
+      <a class="btn btn-outline-success disabled" id="dlXlsx" href="#"><i class="bi bi-file-earmark-excel me-1"></i>Excel</a>
+      <a class="btn btn-outline-secondary disabled" id="dlCsv" href="#"><i class="bi bi-filetype-csv me-1"></i>CSV</a>
+      <a class="btn btn-outline-danger disabled" id="dlPdf" href="#"><i class="bi bi-filetype-pdf me-1"></i>PDF</a>
+    </div>
+  </div>
+</div></div>
+<div class="card d-none" id="rCard"><div class="card-header d-flex justify-content-between flex-wrap gap-2"><span id="rTitle"></span><span class="text-muted small" id="rNote"></span></div>
+  <div class="card-body border-bottom" id="rSummary"></div>
+  <div class="table-responsive" style="max-height:560px"><table class="table table-hover table-sm mb-0"><thead id="rHead"></thead><tbody id="rBody"></tbody></table></div></div>
+<div class="empty-state" id="rEmpty"><i class="bi bi-file-earmark-bar-graph"></i>Choose a report and click Preview.</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/reports.js"></script>{% endblock %}
